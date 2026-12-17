@@ -67,7 +67,7 @@ Stack chosen to match the user's experience (React + TypeScript in port-manager,
 ## Tool 2 — Deadline calculator
 
 - **Inputs**: start date, number of days, business or calendar days, UF, optional city.
-- **Rules**: the start day is excluded by default (the usual Brazilian rule for legal deadlines), with an option to include it. If the final day falls on a non-business day, it moves to the next business day (in business-day mode).
+- **Rules**: the start day is excluded by default (the usual Brazilian rule for legal deadlines), with an option to include it. In business-day mode only business days count, so the final day is always a business day. In calendar-day mode every day counts, and if the final day falls on a non-business day it moves to the next business day (Brazilian practice).
 - **Holidays**: national holidays computed in code, including movable ones from Easter (Carnival, Good Friday, Corpus Christi). Carnival and Corpus Christi are "ponto facultativo" and are a user option, on by default. State holidays come from a seeded dataset. City holidays are registered per installation in the admin area, since there is no complete free source for all 5,500+ cities.
 - **Output**: final date, plus a list of the skipped days with the reason for each (weekend or holiday name).
 - **Tests**: heavy unit tests with known cases (including Easter dates for many years and year-boundary cases), plus property-based tests (e.g. the result is never a non-business day in business-day mode).
