@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-17-office-toolbox-design.md`
 
+**Progress (2026-12-17):** Tasks 1–9 done and pushed (last commit `cc014cb`), plus a review pass whose two fixes are in `cc014cb`. **Next: Task 10** (CI, ADRs, README). Deviations from this plan are listed in "Rulings made during execution" at the end of this file.
+
 **Scope note:** the spec is split into three plans. This is plan 1. Plan 2: job infrastructure (Redis, Celery worker, file storage with TTL cleanup, progress) + "Encolhe pra caber". Plan 3: release (GHCR images, demo hosting — needs the user's hosting decision — README GIFs).
 
 ## Global Constraints
@@ -277,3 +279,27 @@ Rules (spec, with one fix: the spec says the roll-forward applies "in business-d
 - [ ] **Step 4:** Ask the user before creating the GitHub repository and pushing; after pushing, confirm the three CI jobs pass on GitHub.
 - [ ] **Step 5:** Study note `10-ci-e-documentacao.md` (what CI is, job graph, service containers, ADRs and why companies use them).
 - [ ] **Step 6:** Commit `ci: add GitHub Actions pipeline, ADRs and README`.
+
+---
+
+## Rulings made during execution
+
+- Postgres host port is **55432** (5432 = a native Windows Postgres, 5433 = another project's container on the dev machine), bound to **127.0.0.1** only. `TEST_DATABASE_URL`/`DATABASE_URL` defaults follow.
+- Test client dependency is `httpx2` (Starlette deprecates `httpx` in TestClient).
+- `.gitattributes` forces LF line endings (shell scripts run in Linux containers).
+- Deadline roll-forward applies to calendar-day mode; the spec was corrected.
+- State holidays come from pt.wikipedia.org's compiled list (law cited per row), **not yet checked against official state sources**. Left out: pontos facultativos, SC (moved to Sunday), PR (revoked), GO (no defining law), BA São João (no law cited). Known limitations: ES Nossa Senhora da Penha (Easter + 8), RJ Carnival/Corpus Christi by state law, Acre's Tuesday–Thursday → Friday rule.
+- On a date that is both national and regional, the national name wins.
+- Front-end linter is **oxlint** (Vite template default) instead of ESLint; Prettier kept.
+- Visual identity changed at the user's request before Task 8: dark `#222222` header/footer, orange accents, self-hosted Archivo font, styled tool cards with hover, intro text.
+- The deadline page remembers the last state/city (localStorage); the admin token lives in sessionStorage.
+- Web image uses `nginx-unprivileged` (non-root, port 8080); API image runs migrations in its entrypoint.
+
+## Deferred minors (from the review)
+
+- Duplicate city holidays can be added (no unique constraint).
+- Nginx sends no security headers (X-Content-Type-Options, CSP/frame-ancestors).
+- Admin list shows the city without accents (stored normalized).
+- Schema validation errors (422 lists) show a generic message in the UI, not which field.
+- Compose falls back to the password `toolbox` when `POSTGRES_PASSWORD` is unset.
+
