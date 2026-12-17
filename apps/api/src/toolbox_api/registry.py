@@ -42,10 +42,12 @@ def _iter_tool_modules(package: str) -> Iterable[ModuleType]:
 
 
 def discover_tools(package: str = "toolbox_api.tools") -> list[Tool]:
-    """Collect the ``TOOL`` of every sub-package, sorted by slug."""
+    """Collect the ``TOOL`` of every sub-package that has one, sorted by slug."""
     tools: dict[str, Tool] = {}
     for module in _iter_tool_modules(package):
-        tool: Tool = module.TOOL
+        tool: Tool | None = getattr(module, "TOOL", None)
+        if tool is None:
+            continue
         if tool.slug in tools:
             raise ValueError(f"Duplicate tool slug: {tool.slug!r}")
         tools[tool.slug] = tool

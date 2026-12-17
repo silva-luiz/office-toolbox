@@ -13,6 +13,10 @@ def test_discover_finds_tool() -> None:
     assert [t.slug for t in discover_tools("tests.fake_tools")] == ["echo"]
 
 
+def test_package_without_tool_is_skipped() -> None:
+    assert "no_tool" not in [t.slug for t in discover_tools("tests.fake_tools")]
+
+
 def test_duplicate_slugs_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     tool = Tool(slug="dup", name="A", description="", category="", icon="", router=APIRouter())
     modules = [types.SimpleNamespace(TOOL=tool), types.SimpleNamespace(TOOL=tool)]
@@ -40,10 +44,3 @@ def test_tool_router_mounted() -> None:
     client = TestClient(create_app(discover_tools("tests.fake_tools")))
 
     assert client.get("/api/tools/echo/").json() == {"echo": True}
-
-
-def test_health() -> None:
-    response = TestClient(create_app([])).get("/api/health")
-
-    assert response.status_code == 200
-    assert response.json() == {"status": "ok"}

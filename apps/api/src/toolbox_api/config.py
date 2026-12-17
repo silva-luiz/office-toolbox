@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    database_url: str = "postgresql+psycopg://toolbox:toolbox@localhost:5432/toolbox"
+    database_url: str = "postgresql+psycopg://toolbox:toolbox@localhost:55432/toolbox"
     admin_token: str = ""
     cors_origins: list[str] = []
 

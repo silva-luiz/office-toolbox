@@ -1,9 +1,16 @@
 """FastAPI application factory."""
 
-from fastapi import FastAPI
+from typing import Annotated
+
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from toolbox_api.config import get_settings
+from toolbox_api.db import get_session
 from toolbox_api.registry import Tool, discover_tools
 
 
@@ -22,9 +29,17 @@ def create_app(tools: list[Tool] | None = None) -> FastAPI:
             allow_headers=["*"],
         )
 
-    @app.get("/api/health")
-    def health() -> dict[str, str]:
-        return {"status": "ok"}
+    @app.get("/api/health", response_model=None)
+    def health(
+        session: Annotated[Session, Depends(get_session)],
+    ) -> dict[str, str] | JSONResponse:
+        try:
+            session.execute(text("SELECT 1"))
+        except SQLAlchemyError:
+            return JSONResponse(
+                status_code=503, content={"status": "degraded", "database": "unavailable"}
+            )
+        return {"status": "ok", "database": "ok"}
 
     @app.get("/api/tools")
     def list_tools() -> list[dict[str, str]]:
