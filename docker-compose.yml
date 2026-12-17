@@ -6,8 +6,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-toolbox}
       POSTGRES_DB: toolbox
     ports:
-      # 55432 on the host: avoids clashing with a locally installed PostgreSQL.
-      - "${POSTGRES_HOST_PORT:-55432}:5432"
+      # For local development only: reachable from this machine (127.0.0.1), never from
+      # the network. 55432 avoids clashing with a locally installed PostgreSQL.
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55432}:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
       - ./infra/db/init:/docker-entrypoint-initdb.d:ro

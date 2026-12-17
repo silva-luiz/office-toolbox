@@ -42,9 +42,11 @@ def add_city_holiday(
     session: Session, uf: str, city: str, month: int, day: int, name: str, year: int | None
 ) -> RegionalHoliday:
     try:
-        date(2000, month, day)  # a leap year, so 29/02 is accepted
+        # Recurring holidays are checked against a leap year, so 29/02 is accepted.
+        date(year if year is not None else 2000, month, day)
     except ValueError:
-        raise ValueError(f"Data inválida: {day:02d}/{month:02d}") from None
+        when = f"{day:02d}/{month:02d}" + (f"/{year}" if year is not None else "")
+        raise ValueError(f"Data inválida: {when}") from None
     if not normalize_city(city):
         raise ValueError("Informe a cidade")
     if not name.strip():

@@ -94,3 +94,12 @@ def test_cannot_delete_state_holiday(session: Session) -> None:
 
     assert repository.delete_holiday(session, state.id) is False
     assert repository.list_regional(session, "SP", None) == [state]
+
+
+def test_year_specific_holiday_must_exist_in_that_year(session: Session) -> None:
+    # 29/02/2027 never happens: accepting it would store a holiday that silently never applies.
+    with pytest.raises(ValueError, match="29/02/2027"):
+        repository.add_city_holiday(session, "SP", "Campinas", 2, 29, "X", 2027)
+
+    holiday = repository.add_city_holiday(session, "SP", "Campinas", 2, 29, "X", 2028)
+    assert holiday.year == 2028
