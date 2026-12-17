@@ -1,17 +1,23 @@
 :root {
-  --bg: #f6f5f1;
-  --surface: #ffffff;
-  --text: #1d2321;
-  --muted: #5f6b66;
-  --line: #dcdcd4;
-  --accent: #1f6f5c;
-  --accent-soft: #e3f0ec;
-  --danger: #a33a2b;
-  --radius: 10px;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --ink: #222222;
+  --ink-soft: #3a3a3a;
+  --paper: #ffffff;
+  --text: #262626;
+  --muted: #646464;
+  --line: #e7e5e1;
+  --orange: #f26b1d;
+  --orange-text: #b84a0c; /* orange dark enough for text on white (WCAG AA) */
+  --orange-soft: #fff1e6;
+  --danger: #b42318;
+  --radius-card: 14px;
+  --radius-small: 8px;
+
+  font-family: 'Archivo Variable', system-ui, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--text);
-  background: var(--bg);
-  line-height: 1.5;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -23,34 +29,241 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--orange-text);
+  text-underline-offset: 0.18em;
 }
 
-.site-header,
-.site-main,
-.site-footer {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
 }
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* ---------- Layout: footer always at the bottom of the page ---------- */
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ---------- Header ---------- */
 
 .site-header {
-  border-bottom: 1px solid var(--line);
+  background: var(--ink);
+  border-bottom: 4px solid var(--orange);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
 }
 
 .brand {
-  font-weight: 700;
-  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
   text-decoration: none;
-  color: var(--text);
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-stretch: 110%;
+  letter-spacing: -0.01em;
 }
+
+.brand--small {
+  font-size: 0.95rem;
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  max-width: 68ch;
+}
+
+.intro h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+}
+
+.intro p {
+  margin: 0 0 0.9rem;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Tools ---------- */
+
+.tools {
+  margin-top: 3.5rem;
+}
+
+.tools > h2 {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-stretch: 108%;
+}
+
+.category h3 {
+  margin: 2rem 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tool-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.5rem 1.4rem 1.25rem;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+/* The orange "handle" that grows across the top of the card on hover. */
+.tool-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+a.tool-card:hover,
+a.tool-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+  box-shadow: 0 14px 30px -18px rgb(34 34 34 / 45%);
+}
+
+a.tool-card:hover::before,
+a.tool-card:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.tool-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-small);
+  background: var(--orange-soft);
+  color: var(--orange-text);
+}
+
+.tool-card__name {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tool-card__description {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tool-card__footer {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--orange-text);
+}
+
+.tool-card--soon {
+  background: #fafafa;
+}
+
+.tool-card--soon .tool-card__icon {
+  background: #efefef;
+  color: var(--muted);
+}
+
+.tool-card--soon .tool-card__footer {
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
 
 .site-footer {
-  color: var(--muted);
-  font-size: 0.85rem;
+  background: var(--ink);
+  color: #c9c9c9;
+  font-size: 0.9rem;
 }
 
-.lead,
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.site-footer p {
+  flex: 1;
+  min-width: 16rem;
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--orange);
+}
+
+/* ---------- Shared ---------- */
+
 .muted {
   color: var(--muted);
 }
@@ -59,53 +272,21 @@ a {
   color: var(--danger);
 }
 
-.category h2 {
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin-top: 2rem;
-}
-
-.tool-grid {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-}
-
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  height: 100%;
-  padding: 1rem 1.1rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--text);
-  text-decoration: none;
-}
-
-a.tool-card:hover,
-a.tool-card:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.tool-card span {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.tool-card--soon {
-  opacity: 0.7;
-}
-
 .panel {
-  background: var(--surface);
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card,
+  .tool-card::before {
+    transition: none;
+  }
+
+  a.tool-card:hover,
+  a.tool-card:focus-visible {
+    transform: none;
+  }
 }
