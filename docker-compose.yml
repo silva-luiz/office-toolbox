@@ -17,5 +17,22 @@ services:
       timeout: 3s
       retries: 10
 
+  api:
+    build: ./apps/api
+    environment:
+      DATABASE_URL: postgresql+psycopg://toolbox:${POSTGRES_PASSWORD:-toolbox}@db:5432/toolbox
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./apps/web
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   db-data:
