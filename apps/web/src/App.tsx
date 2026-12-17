@@ -1,6 +1,7 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router'
+import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router'
 
 import { LogoMark } from './components/Logo'
+import { AdminPage } from './pages/AdminPage'
 import { HomePage } from './pages/HomePage'
 import { ToolRoute } from './pages/ToolRoute'
 
@@ -16,6 +17,12 @@ export default function App() {
               <LogoMark />
               <span>Office Toolbox</span>
             </Link>
+            <nav className="site-nav" aria-label="Principal">
+              <NavLink to="/" end>
+                Ferramentas
+              </NavLink>
+              <NavLink to="/admin">Administração</NavLink>
+            </nav>
           </div>
         </header>
 
@@ -23,6 +30,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/ferramentas/:slug" element={<ToolRoute />} />
+            <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </main>
 
